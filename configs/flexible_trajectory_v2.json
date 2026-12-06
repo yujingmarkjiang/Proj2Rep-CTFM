@@ -1,0 +1,36 @@
+{
+  "train_jsonl": "data/processed/shared_lung_expanded_tcga/train.jsonl",
+  "validation_jsonl": "data/processed/shared_lung_expanded_tcga/validation.jsonl",
+  "source_checkpoint": "checkpoints/lung_expanded_fit/best_training",
+  "model_dir": "models/pretrained/qwen3_1_7b",
+  "output_dir": "results/flexible_trajectory_v2",
+  "checkpoint_dir": "checkpoints/flexible_trajectory_v2",
+  "common_missing_ct_output_dir": "results/multi_encoder_common",
+  "knots_years": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "max_correction_liters": 2.0,
+  "curve_hidden": 64,
+  "max_epochs": 200,
+  "per_device_batch_size": 4,
+  "encoding_batch_size": 8,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "coefficient_l2": 0.0001,
+  "gradient_clip": 1.0,
+  "max_tokens": 256,
+  "copd_loss_scale": 0.6931471805599453,
+  "seed": 20261120,
+  "early_stopping_patience": 0,
+  "deliberate_overfit_accepted": true,
+  "frozen_parent_and_COPD": true,
+  "pinned_input_sha256": {
+    "data/processed/shared_lung_expanded_tcga/train.jsonl": "4b3025a9feae781fe4a3f93b02fe20035ed173c7c04d1353a083e75f89415245",
+    "data/processed/shared_lung_expanded_tcga/validation.jsonl": "dc564ab81dd1c5afff99dc80ca9c3036c258485d530b1e5e6d60721d19d46385",
+    "src/lungct/expanded_inputs.py": "7597be65b31c5ec177cbc02408c6badbc5c9afc541d60f853bb4b5b2cee73233"
+  },
+  "input_protocol": "validated_numeric_type_preserving_v2"
+}

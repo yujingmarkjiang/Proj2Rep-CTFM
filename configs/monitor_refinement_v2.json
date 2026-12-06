@@ -1,0 +1,31 @@
+{
+  "training_manifest": "data/processed/shared_lung_v1/train.jsonl",
+  "expected_patients": 65,
+  "banks": {
+    "qwen_base_clinical": "results/encoder_benchmark/features/qwen_base_clinical/manifest.json",
+    "nv_reason": "results/encoder_benchmark/features/nv_reason/manifest.json",
+    "glint": "results/encoder_benchmark/features/glint/manifest.json"
+  },
+  "outer_folds": 5,
+  "gate_inner_folds": 4,
+  "prior_selection_folds": 3,
+  "prior_candidate_budget": 4,
+  "innovation_gate_candidate_budget": 13,
+  "noise_grid": {
+    "baseline_sd_ml": [80, 160],
+    "slope_sd_ml_year": [100, 250],
+    "diffusion_sd_ml_year_1_5": [100],
+    "measurement_sd_ml": [80, 120]
+  },
+  "target_start_index": 2,
+  "updates": [1, 2],
+  "convex_penalty": 0.001,
+  "seed": 20261124,
+  "device": "cuda:3",
+  "cpu_threads": 8,
+  "paired_bootstrap_draws": 2000,
+  "output_dir": "results/monitor_refinement_v2",
+  "checkpoint_dir": "checkpoints/monitor_refinement_v2",
+  "selection": "Four static candidates and thirteen innovation gates; one-SE simplicity selection nested within five outer patient folds; GP and convex nuisances refitted inside every applicable fitting set",
+  "scope": "65 previously used fitting patients only; historically informed candidate families; no independent clinical evidence; no development29 or historical held-out rows loaded"
+}

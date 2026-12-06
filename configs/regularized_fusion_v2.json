@@ -1,0 +1,174 @@
+{
+  "training_manifest": "data/processed/shared_lung_v1/train.jsonl",
+  "validation_manifest": "data/processed/shared_lung_v1/validation.jsonl",
+  "expected_training_patients": 65,
+  "expected_validation_patients": 29,
+  "bank_order": [
+    "nv_reason",
+    "glint",
+    "dale_ct_2s",
+    "radfinder",
+    "nnfoundation_vit",
+    "qwen_base_clinical"
+  ],
+  "feature_manifests": {
+    "nv_reason": "results/encoder_benchmark/features/nv_reason/manifest.json",
+    "glint": "results/encoder_benchmark/features/glint/manifest.json",
+    "dale_ct_2s": "results/encoder_benchmark/features/dale_ct_2s/manifest.json",
+    "radfinder": "results/encoder_benchmark/features/radfinder/manifest.json",
+    "nnfoundation_vit": "results/encoder_benchmark/features/nnfoundation_vit/manifest.json",
+    "qwen_base_clinical": "results/encoder_benchmark/features/qwen_base_clinical/manifest.json"
+  },
+  "feature_dimensions": {
+    "nv_reason": 23040,
+    "glint": 4096,
+    "dale_ct_2s": 5120,
+    "radfinder": 1024,
+    "nnfoundation_vit": 9504,
+    "qwen_base_clinical": 4096
+  },
+  "bank_sets": [
+    [
+      "nv_reason"
+    ],
+    [
+      "glint"
+    ],
+    [
+      "dale_ct_2s"
+    ],
+    [
+      "radfinder"
+    ],
+    [
+      "nv_reason",
+      "glint"
+    ],
+    [
+      "nv_reason",
+      "glint",
+      "dale_ct_2s",
+      "radfinder"
+    ],
+    [
+      "nnfoundation_vit"
+    ],
+    [
+      "nv_reason",
+      "glint",
+      "nnfoundation_vit"
+    ],
+    [
+      "nv_reason",
+      "glint",
+      "dale_ct_2s",
+      "radfinder",
+      "nnfoundation_vit"
+    ],
+    [
+      "qwen_base_clinical"
+    ],
+    [
+      "qwen_base_clinical",
+      "nv_reason",
+      "glint"
+    ],
+    [
+      "qwen_base_clinical",
+      "nnfoundation_vit"
+    ],
+    [
+      "qwen_base_clinical",
+      "nv_reason",
+      "glint",
+      "dale_ct_2s",
+      "radfinder",
+      "nnfoundation_vit"
+    ]
+  ],
+  "bank_modalities": {
+    "nv_reason": "CT",
+    "glint": "CT",
+    "dale_ct_2s": "CT",
+    "radfinder": "CT",
+    "nnfoundation_vit": "CT",
+    "qwen_base_clinical": "baseline_clinical_text"
+  },
+  "locked_role_bank_sets": {
+    "nv_glint_cv": [
+      "nv_reason",
+      "glint"
+    ],
+    "all_four_cv": [
+      "nv_reason",
+      "glint",
+      "dale_ct_2s",
+      "radfinder"
+    ],
+    "nnfoundation_cv": [
+      "nnfoundation_vit"
+    ],
+    "nv_glint_nnfoundation_cv": [
+      "nv_reason",
+      "glint",
+      "nnfoundation_vit"
+    ],
+    "all_five_images_cv": [
+      "nv_reason",
+      "glint",
+      "dale_ct_2s",
+      "radfinder",
+      "nnfoundation_vit"
+    ],
+    "qwen_text_cv": [
+      "qwen_base_clinical"
+    ],
+    "qwen_nv_glint_cv": [
+      "qwen_base_clinical",
+      "nv_reason",
+      "glint"
+    ],
+    "qwen_nnfoundation_cv": [
+      "qwen_base_clinical",
+      "nnfoundation_vit"
+    ],
+    "qwen_all_five_images_cv": [
+      "qwen_base_clinical",
+      "nv_reason",
+      "glint",
+      "dale_ct_2s",
+      "radfinder",
+      "nnfoundation_vit"
+    ]
+  },
+  "clinical_alphas": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "image_alphas": [
+    1.0,
+    10.0,
+    100.0,
+    10000.0
+  ],
+  "pca_components": [
+    4,
+    16
+  ],
+  "rbf_scales": [
+    0.5,
+    2.0
+  ],
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "final_selection_folds": 5,
+  "seed": 20261119,
+  "result_dir": "results/regularized_fusion_v2",
+  "checkpoint_dir": "checkpoints/regularized_fusion_v2",
+  "selection_rule": "Nested training-only patient CV; one-SE heuristic prefers fewer banks, linear kernels, fewer PCs and stronger shrinkage",
+  "scope": "Repeated development study on65 fitting and29 validation OSIC patients; no unseen clinical or external generalization claim",
+  "expanded_grid_prespecified_before_new_encoder_validation": true,
+  "nnfoundation_dimension_source": "Publisher Primus1056 hidden size: global plus8spatial octants =>9504; corrected from architecture before any new encoder validation outcomes were loaded."
+}

@@ -1,0 +1,23 @@
+{
+  "training_manifest": "data/processed/shared_lung_v1/train.jsonl",
+  "validation_manifest": "data/processed/shared_lung_v1/validation.jsonl",
+  "expected_training_patients": 65,
+  "expected_validation_patients": 29,
+  "losses": ["ridge", "huber"],
+  "slope_alphas": [0.1, 1.0, 10.0, 100.0],
+  "transient_alphas": [10.0, 100.0, 1000.0],
+  "tau_weeks": [4.0, 13.0, 26.0],
+  "transient_features": ["intercept", "clinical"],
+  "huber_delta_liters": 0.2,
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "final_selection_folds": 5,
+  "seed": 20261119,
+  "device": "cuda:1",
+  "output_dir": "results/forecast_two_scale_v1",
+  "checkpoint_dir": "checkpoints/forecast_two_scale_v1",
+  "primary_selection": "Minimum training-only patient out-of-fold future-FVC MAE; nested5outer/4inner estimates selector performance",
+  "secondary_selection": "One-SE descriptive preference for simpler temporal shape and stronger shrinkage",
+  "clinical_interpretation": "Transient term is a forecasting basis, not a physiological mechanism or treatment effect",
+  "scope": "65 fitting OSIC patients and29 repeatedly viewed validation patients; no unseen clinical validation"
+}

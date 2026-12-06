@@ -1,0 +1,21 @@
+{
+  "train_jsonl": "data/processed/shared_lung_v1/train.jsonl",
+  "validation_jsonl": "data/processed/shared_lung_v1/validation.jsonl",
+  "source_checkpoint": "checkpoints/shared_lung_continued_fusion_lora/best",
+  "model_dir": "models/pretrained/qwen3_1_7b",
+  "output_dir": "results/lung_capacity_fit",
+  "checkpoint_dir": "checkpoints/lung_capacity_fit",
+  "max_epochs": 200,
+  "per_device_batch_size": 4,
+  "learning_rate": 0.0001,
+  "task_learning_rate": 0.0005,
+  "weight_decay": 0.0,
+  "gradient_clip": 1.0,
+  "max_tokens": 256,
+  "seed": 20261118,
+  "modality_dropout": 0.0,
+  "disable_dropout": true,
+  "copd_loss_scale": 0.6931471805599453,
+  "early_stopping_patience": 0,
+  "deliberate_overfit_accepted": true
+}

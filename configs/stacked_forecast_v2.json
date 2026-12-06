@@ -1,0 +1,187 @@
+{
+  "training_manifest": "data/processed/shared_lung_v1/train.jsonl",
+  "validation_manifest": "data/processed/shared_lung_v1/validation.jsonl",
+  "expected_training_patients": 65,
+  "expected_validation_patients": 29,
+  "bank_order": [
+    "nv_reason",
+    "glint",
+    "dale_ct_2s",
+    "radfinder",
+    "nnfoundation_vit",
+    "qwen_base_clinical"
+  ],
+  "feature_manifests": {
+    "nv_reason": "results/encoder_benchmark/features/nv_reason/manifest.json",
+    "glint": "results/encoder_benchmark/features/glint/manifest.json",
+    "dale_ct_2s": "results/encoder_benchmark/features/dale_ct_2s/manifest.json",
+    "radfinder": "results/encoder_benchmark/features/radfinder/manifest.json",
+    "nnfoundation_vit": "results/encoder_benchmark/features/nnfoundation_vit/manifest.json",
+    "qwen_base_clinical": "results/encoder_benchmark/features/qwen_base_clinical/manifest.json"
+  },
+  "feature_dimensions": {
+    "nv_reason": 23040,
+    "glint": 4096,
+    "dale_ct_2s": 5120,
+    "radfinder": 1024,
+    "nnfoundation_vit": 9504,
+    "qwen_base_clinical": 4096
+  },
+  "bank_modalities": {
+    "nv_reason": "CT",
+    "glint": "CT",
+    "dale_ct_2s": "CT",
+    "radfinder": "CT",
+    "nnfoundation_vit": "CT",
+    "qwen_base_clinical": "baseline_clinical_text"
+  },
+  "study": "Three-level patient-cross-fitted convex aggregation of eight literal fixed bases",
+  "bases": [
+    {
+      "name": "clinical_ridge_1",
+      "kind": "kernel",
+      "candidate": {
+        "banks": [],
+        "pca_components": 0,
+        "clinical_kind": "linear",
+        "clinical_scale": 1.0,
+        "clinical_alpha": 1.0,
+        "image_kind": "none",
+        "image_scale": 1.0,
+        "image_alpha": null
+      }
+    },
+    {
+      "name": "clinical_ridge_10",
+      "kind": "kernel",
+      "candidate": {
+        "banks": [],
+        "pca_components": 0,
+        "clinical_kind": "linear",
+        "clinical_scale": 1.0,
+        "clinical_alpha": 10.0,
+        "image_kind": "none",
+        "image_scale": 1.0,
+        "image_alpha": null
+      }
+    },
+    {
+      "name": "clinical_ridge_100",
+      "kind": "kernel",
+      "candidate": {
+        "banks": [],
+        "pca_components": 0,
+        "clinical_kind": "linear",
+        "clinical_scale": 1.0,
+        "clinical_alpha": 100.0,
+        "image_kind": "none",
+        "image_scale": 1.0,
+        "image_alpha": null
+      }
+    },
+    {
+      "name": "clinical_huber_1000",
+      "kind": "huber",
+      "alpha": 1000.0,
+      "huber_delta_liters": 0.2
+    },
+    {
+      "name": "nv_glint",
+      "kind": "kernel",
+      "candidate": {
+        "banks": [
+          "nv_reason",
+          "glint"
+        ],
+        "pca_components": 16,
+        "clinical_kind": "linear",
+        "clinical_scale": 1.0,
+        "clinical_alpha": 100.0,
+        "image_kind": "rbf",
+        "image_scale": 0.5,
+        "image_alpha": 1.0
+      }
+    },
+    {
+      "name": "nnfoundation",
+      "kind": "kernel",
+      "candidate": {
+        "banks": [
+          "nnfoundation_vit"
+        ],
+        "pca_components": 16,
+        "clinical_kind": "linear",
+        "clinical_scale": 1.0,
+        "clinical_alpha": 100.0,
+        "image_kind": "rbf",
+        "image_scale": 0.5,
+        "image_alpha": 1.0
+      }
+    },
+    {
+      "name": "qwen_nv_glint",
+      "kind": "kernel",
+      "candidate": {
+        "banks": [
+          "qwen_base_clinical",
+          "nv_reason",
+          "glint"
+        ],
+        "pca_components": 16,
+        "clinical_kind": "linear",
+        "clinical_scale": 1.0,
+        "clinical_alpha": 100.0,
+        "image_kind": "rbf",
+        "image_scale": 0.5,
+        "image_alpha": 1.0
+      }
+    },
+    {
+      "name": "all_six",
+      "kind": "kernel",
+      "candidate": {
+        "banks": [
+          "nv_reason",
+          "glint",
+          "dale_ct_2s",
+          "radfinder",
+          "nnfoundation_vit",
+          "qwen_base_clinical"
+        ],
+        "pca_components": 16,
+        "clinical_kind": "linear",
+        "clinical_scale": 1.0,
+        "clinical_alpha": 100.0,
+        "image_kind": "rbf",
+        "image_scale": 0.5,
+        "image_alpha": 1.0
+      }
+    }
+  ],
+  "penalties": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "stack_huber_delta_liters": 0.05,
+  "projection_fit_components": 16,
+  "outer_folds": 5,
+  "meta_folds": 4,
+  "inner_base_folds": 3,
+  "seed": 20261123,
+  "device": "cuda:0",
+  "result_dir": "results/stacked_forecast_v2",
+  "checkpoint_dir": "checkpoints/stacked_forecast_v2",
+  "primary_selection": "Training-only CV minimum patient forecast MAE; ties favor clinical vertex then stronger clinical-anchor shrinkage",
+  "secondary_roles": [
+    "one_se_conservative",
+    "fixed_clinical_vertex",
+    "fixed_uniform_average"
+  ],
+  "scope": "Repeated development65/29OSIC; no new independent clinical validation, no old test/calibration outcomes",
+  "base_candidate_history": "Literal candidates fixed from prior development understanding; no saved all65 selected roles or OOF predictions are loaded",
+  "replay_tolerance_liters_per_year": 1e-11,
+  "numerical_protocol_note": "Same fitting/selection/statistical protocol asv1; only post-fit saved-prediction guard uses1e-8mL/year FP64 tolerance instead of bit equality. V1 preserved."
+}

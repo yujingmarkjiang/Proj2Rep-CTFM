@@ -1,0 +1,6 @@
+numpy>=1.26
+torch>=2.4
+monai>=1.4
+pandas>=2.0
+scikit-learn>=1.4
+safetensors>=0.4

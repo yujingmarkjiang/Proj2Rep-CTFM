@@ -1,0 +1,29 @@
+{
+  "training_manifest": "data/processed/shared_lung_v1/train.jsonl",
+  "validation_manifest": "data/processed/shared_lung_v1/validation.jsonl",
+  "expected_training_patients": 65,
+  "expected_validation_patients": 29,
+  "bank_order": ["nv_reason", "glint", "dale_ct_2s", "radfinder"],
+  "feature_manifests": {
+    "nv_reason": "results/encoder_benchmark/features/nv_reason/manifest.json",
+    "glint": "results/encoder_benchmark/features/glint/manifest.json",
+    "dale_ct_2s": "results/encoder_benchmark/features/dale_ct_2s/manifest.json",
+    "radfinder": "results/encoder_benchmark/features/radfinder/manifest.json"
+  },
+  "feature_dimensions": {"nv_reason": 23040, "glint": 4096, "dale_ct_2s": 5120, "radfinder": 1024},
+  "bank_sets": [["nv_reason"], ["glint"], ["dale_ct_2s"], ["radfinder"], ["nv_reason", "glint"], ["nv_reason", "glint", "dale_ct_2s", "radfinder"]],
+  "bank_modalities": {"nv_reason": "CT", "glint": "CT", "dale_ct_2s": "CT", "radfinder": "CT"},
+  "locked_role_bank_sets": {"nv_glint_cv": ["nv_reason", "glint"], "all_four_cv": ["nv_reason", "glint", "dale_ct_2s", "radfinder"]},
+  "clinical_alphas": [0.1, 1.0, 10.0, 100.0],
+  "image_alphas": [1.0, 10.0, 100.0, 10000.0],
+  "pca_components": [4, 16],
+  "rbf_scales": [0.5, 2.0],
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "final_selection_folds": 5,
+  "seed": 20261119,
+  "result_dir": "results/regularized_fusion_v1",
+  "checkpoint_dir": "checkpoints/regularized_fusion_v1",
+  "selection_rule": "Nested training-only patient CV; one-SE heuristic prefers fewer banks, linear kernels, fewer PCs and stronger shrinkage",
+  "scope": "Repeated development study on65 fitting and29 validation OSIC patients; no unseen clinical or external generalization claim"
+}

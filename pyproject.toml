@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proj2rep"
+version = "1.0.0"
+description = "CT projections to image foundation-model representations"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.26", "torch>=2.4", "monai>=1.4", "safetensors>=0.4", "pandas>=2.0", "scikit-learn>=1.4"]
+
+[project.scripts]
+proj2rep = "proj2rep.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["public"]
+include = ["proj2rep*"]
+
+[tool.setuptools.package-data]
+proj2rep = ["weights/*"]

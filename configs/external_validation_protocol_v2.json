@@ -1,0 +1,78 @@
+{
+  "protocol_id": "lung_fvc_external_v2",
+  "status": "draft_pending_cohort_feasibility_and_clinical_review",
+  "question": "Does baseline CT improve 26-week FVC forecasting beyond the same baseline clinical text and serial lung function?",
+  "primary_population": "Independent adults with established IPF; other fibrotic ILD is a separately reported transport population",
+  "assessment_rule": "availability of second distinct post-baseline follow-up PFT",
+  "history_count": 2,
+  "forecast_days": 182,
+  "outcome_window_days": 28,
+  "sensitivity_outcome_window_days": 42,
+  "maximum_days_after_initial_assessment": 364,
+  "baseline_ct_pft_maximum_gap_days": 90,
+  "primary_arm": "clinical_text_ct",
+  "reference_arm": "clinical_text",
+  "arms": {
+    "clinical_text_ct": "checkpoints/regularized_fusion_v2/qwen_nv_glint_cv",
+    "clinical_text": "checkpoints/regularized_fusion_v2/qwen_text_cv",
+    "clinical_ct": "checkpoints/regularized_fusion_v2/nv_glint_cv",
+    "clinical": "checkpoints/regularized_fusion_v2/clinical_reference_alpha1",
+    "training_cv_selection": "checkpoints/regularized_fusion_v2/selected_cv"
+  },
+  "monitor_checkpoint": "checkpoints/sequential_monitor_v1",
+  "blend_checkpoint": "checkpoints/dynamic_blend_v1",
+  "primary_metric": "mean patient paired absolute-error difference in mL; CT arm minus text reference; negative favors CT",
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 20261115,
+  "clinically_useful_improvement_margin_ml": null,
+  "equivalence_margin_ml": null,
+  "pending_before_external_prediction": [
+    "Identify external cohort and confirm permissions and source-patient overlap checks",
+    "Review aggregate baseline/timing/CT quality metadata without future FVC values",
+    "Clinically justify or amend the candidate 90-day CT/PFT gap and 26 +/- 4-week endpoint before lock",
+    "Specify diagnosis, spirometry quality, treatment and site/time eligibility with the cohort custodian",
+    "Obtain clinical input on useful-improvement and equivalence margins",
+    "Finalize missing-outcome, death/transplant and clinical-utility analyses; timestamp final protocol"
+  ],
+  "clinical_use_validated": false,
+  "external_data_evaluated": false,
+  "analysis_workflow": "external_validation_v2_with_full_eligible_flow_calibration_and_missingness_bounds",
+  "parent_protocol": "configs/external_validation_protocol_v1.json",
+  "source_flow_required": true,
+  "calibration_diagnostics": {
+    "seed": 20261115,
+    "repetitions": 2000,
+    "minimum_ci_patients": 20,
+    "prediction_bin_edges_ml": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ]
+  },
+  "secondary_contrasts": [
+    [
+      "clinical_text_ct",
+      "clinical"
+    ],
+    [
+      "clinical_ct",
+      "clinical"
+    ],
+    [
+      "clinical_text",
+      "clinical"
+    ],
+    [
+      "clinical_text_ct",
+      "latest_fvc"
+    ],
+    [
+      "clinical_text_ct",
+      "training_cv_selection"
+    ]
+  ],
+  "missing_outcome_sensitivity": "algebraic paired-error bounds among common-forecast patients confirmed alive with native lungs, no terminal FVC imputation",
+  "prediction_failure_policy": "Preserve every eligible person in coverage; no missing-bank fallback; integrity/identity errors refuse evaluation"
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "purpose": "DRAFT precision planning for new external data; no external or reused validation outcomes read",
+  "training_manifest": "data/processed/shared_lung_v1/train.jsonl",
+  "candidate_grid": "results/regularized_fusion_v2/candidate_grid.json",
+  "prior_oof": "results/regularized_fusion_v2/final_selection/oof_predictions.npz",
+  "fold_receipts": "results/regularized_fusion_v2/final_selection/fold_receipts.json",
+  "prior_checkpoints": {
+    "clinical": "checkpoints/regularized_fusion_v2/clinical_reference_alpha1",
+    "enhanced": "checkpoints/regularized_fusion_v2/qwen_nv_glint_cv",
+    "text": "checkpoints/regularized_fusion_v2/qwen_text_cv"
+  },
+  "blend_checkpoint": "checkpoints/dynamic_blend_v1",
+  "training_replay_endpoints": [
+    {
+      "name": "26_weeks_plus_minus4",
+      "kind": "fixed_nominal_horizon",
+      "horizon_weeks": 26,
+      "tolerance_weeks": 4,
+      "status": "draft clinical and external metadata review pending"
+    },
+    {
+      "name": "26_weeks_plus_minus6",
+      "kind": "fixed_nominal_horizon",
+      "horizon_weeks": 26,
+      "tolerance_weeks": 6,
+      "status": "timing sensitivity; not chosen by error"
+    },
+    {
+      "name": "all_future_patient_mae",
+      "kind": "all_future_patient_mae",
+      "status": "variable horizon descriptive sensitivity, not primary external endpoint"
+    }
+  ],
+  "primary_training_variance_endpoint": "26_weeks_plus_minus4",
+  "sd_multipliers": [
+    1.0,
+    1.5,
+    2.0
+  ],
+  "ci_half_width_targets_ml": [
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "assumed_effects_ml": [
+    0,
+    -5,
+    -10,
+    -20
+  ],
+  "effect_status": "Illustrative statistical scenarios only; no clinician-approved clinically meaningful effect or equivalence margin",
+  "clinician_approved_equivalence_margin_ml": null,
+  "site_scenarios": [
+    {
+      "name": "independent_patients",
+      "sites": null,
+      "paired_difference_icc": 0.0
+    },
+    {
+      "name": "8_sites_icc_0_01",
+      "sites": 8,
+      "paired_difference_icc": 0.01
+    },
+    {
+      "name": "8_sites_icc_0_05",
+      "sites": 8,
+      "paired_difference_icc": 0.05
+    },
+    {
+      "name": "16_sites_icc_0_05",
+      "sites": 16,
+      "paired_difference_icc": 0.05
+    }
+  ],
+  "site_status": "Site counts and ICC of patient paired error differences are assumed, not estimated from OSIC or external data",
+  "missing_outcome_fractions": [
+    0.0,
+    0.2,
+    0.3
+  ],
+  "missingness_status": "Illustrative non-informative target unavailability/attrition only, not an analysis of deaths, transplantation or informative missingness",
+  "evaluable_patient_grid": [
+    50,
+    100,
+    200,
+    300,
+    500,
+    1000,
+    2000
+  ],
+  "simulation_trials": 5000,
+  "seed": 20261115,
+  "output_dir": "results/external_validation_planning",
+  "source_sha256": {
+    "data/processed/shared_lung_v1/train.jsonl": "edf3051e0cc8e078a9f92bc9291b4990e8b7c7258e7f6f01dc46bc9c8f7fd2df",
+    "results/regularized_fusion_v2/candidate_grid.json": "0a8bcb28af6f88fad7202ee1193b93a0f5a6f5a922f91f03dac5d5d084fbdc78",
+    "results/regularized_fusion_v2/final_selection/oof_predictions.npz": "b0420899a8a6c0f14640d0b79389ff28bfeb167767b0d70cfd666b8b92687f90",
+    "results/regularized_fusion_v2/final_selection/fold_receipts.json": "787e4cd0e9e80cc804b2a48ac373e1866ad7755777c5ad7571b73f26489a50c6",
+    "checkpoints/regularized_fusion_v2/clinical_reference_alpha1/model_config.json": "beb43d8be706a3364e290a5093f2fb1db3f8ec8d67e6b41c9551efb784a1f5a2",
+    "checkpoints/regularized_fusion_v2/qwen_nv_glint_cv/model_config.json": "c5770241a65f7ff89398d3139f82dd11443df7cd397b46e08ca971e899f55bc0",
+    "checkpoints/dynamic_blend_v1/model_config.json": "79f4ff31a8ca208febcede877ab1f2229559ee08c7e02a7f461db4bdca1661d2",
+    "checkpoints/dynamic_blend_v1/weights.json": "155d812fddeccc4ffe50ea5ef47921af710b732f16b66420b362839043010634",
+    "src/lungct/dynamic_blend.py": "c25b2b2deab63865c1afb1817dcba93823d53b48b9630d0fd4aa8983b9dd9d7a",
+    "src/lungct/sequential_monitor.py": "2ba6c31dd0f87b1db1ba99f9953c0b9762959a7c4593e3d2244c98177ce3b66d",
+    "checkpoints/sequential_monitor_v1/model_config.json": "6449da86037f589bec705d1f1ffb77cf7d8497af02b534fd2943e2d689ee8177",
+    "checkpoints/sequential_monitor_v1/noise_model.json": "6434891258a26b9124100a04efe611595a83ae30e8082d6e5f27b2690049d93f",
+    "checkpoints/regularized_fusion_v2/qwen_text_cv/model_config.json": "5763237261e33dee378290edeb553bf2e4a7fd874e0e05672dcce4c37611b124"
+  },
+  "methods_sources": [
+    {
+      "title": "Evaluation of clinical prediction models (part3): calculating the sample size required for an external validation study",
+      "url": "https://www.bmj.com/content/384/bmj-2023-074821",
+      "doi": "10.1136/bmj-2023-074821"
+    },
+    {
+      "title": "Minimum sample size for external validation of a clinical prediction model with a continuous outcome",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.8766",
+      "doi": "10.1002/sim.8766"
+    }
+  ],
+  "primary_contrast": "CT+Qwen-text prior blend minus Qwen-text prior blend; same frozen monitor and mixture weights",
+  "secondary_contrast": "CT+Qwen-text prior blend minus structured-clinical prior blend; joint CT and text increment only",
+  "maximum_forecast_weeks_after_initial_assessment": 52,
+  "original_clock_support_rule": "Nominal forecast week <= record.landmark_week+52; actual tolerated outcome date beyond support is reported, not used for predictive eligibility"
+}

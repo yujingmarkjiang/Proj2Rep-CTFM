@@ -1,0 +1,19 @@
+{
+  "training_manifest": "data/processed/shared_lung_v1/train.jsonl",
+  "validation_manifest": "data/processed/shared_lung_v1/validation.jsonl",
+  "training_prior_oof": "results/regularized_fusion_v2/nested_oof_evaluation.json",
+  "training_prior_outer_checkpoints": "checkpoints/regularized_fusion_v2/nested",
+  "clinical_prior_checkpoint": "checkpoints/regularized_fusion_v2/clinical_reference_alpha1",
+  "fusion_prior_checkpoint": "checkpoints/regularized_fusion_v2/qwen_nv_glint_cv",
+  "monitor_checkpoint": "checkpoints/sequential_monitor_v1",
+  "updates": [1, 2],
+  "target_start_index": 2,
+  "regularization_toward_uniform": 0.001,
+  "absolute_loss_smoothing_liters": 0.000001,
+  "seed": 20261115,
+  "paired_patient_bootstrap_draws": 4000,
+  "output_dir": "results/dynamic_blend_v1",
+  "checkpoint_dir": "checkpoints/dynamic_blend_v1",
+  "primary_scope": "One- and two-update mixtures trained on65 fitting patients using held-out-fold priors; covariance nuisance fitted on all65. Fitting scores are not unbiased OOF estimates.",
+  "evaluation_scope": "Identical ordered future targets[2:] on29 reused validation patients; no new independent clinical validation"
+}

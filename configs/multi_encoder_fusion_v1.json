@@ -1,0 +1,37 @@
+{
+  "study": "Matched frozen CT encoders with shared CT-absent Qwen clinical decisions",
+  "training_manifest": "data/processed/shared_lung_v1/train.jsonl",
+  "validation_manifest": "data/processed/shared_lung_v1/validation.jsonl",
+  "expected_training_patients": 65,
+  "expected_validation_patients": 29,
+  "common_cache_dir": "results/multi_encoder_common",
+  "feature_manifests": {
+    "nv_reason": "results/encoder_benchmark/features/nv_reason/manifest.json",
+    "glint": "results/encoder_benchmark/features/glint/manifest.json",
+    "dale_ct_2s": "results/encoder_benchmark/features/dale_ct_2s/manifest.json",
+    "radfinder": "results/encoder_benchmark/features/radfinder/manifest.json"
+  },
+  "feature_dimensions": {
+    "nv_reason": 23040,
+    "glint": 4096,
+    "dale_ct_2s": 5120,
+    "radfinder": 1024
+  },
+  "arms": ["clinical_qwen", "nv_reason", "glint", "nv_glint", "all_four"],
+  "seeds": [17, 29, 43],
+  "pca_components": 8,
+  "hidden": 64,
+  "knots": [0.25, 0.5, 0.75, 1.0],
+  "max_correction_liters": 2.0,
+  "updates": 2000,
+  "learning_rate": 0.003,
+  "weight_decay": 0.001,
+  "modality_dropout": 0.15,
+  "evaluation_interval": 20,
+  "ridge_alpha": 1.0,
+  "result_dir": "results/multi_encoder_fusion_v1",
+  "checkpoint_dir": "checkpoints/multi_encoder_fusion_v1",
+  "primary_selection": "fixed_2000_updates_and_training_loss_selected",
+  "validation_selection": "exploratory_reused_old_validation_only",
+  "scope": "65 original fitting OSIC patients and 29 repeatedly used validation OSIC patients; no new independent or external clinical validation"
+}

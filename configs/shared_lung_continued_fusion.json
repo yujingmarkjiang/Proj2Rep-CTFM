@@ -1,0 +1,32 @@
+{
+  "train_jsonl": "data/processed/shared_lung_v1/train.jsonl",
+  "validation_jsonl": "data/processed/shared_lung_v1/validation.jsonl",
+  "source_checkpoint": "checkpoints/shared_lung_v1c/best",
+  "model_dir": "models/pretrained/qwen3_1_7b",
+  "model_type": "clinical_fusion",
+  "output_dir": "results/shared_lung_continued_fusion/training",
+  "checkpoint_dir": "checkpoints/shared_lung_continued_fusion",
+  "max_epochs": 100,
+  "per_device_batch_size": 4,
+  "learning_rate": 1e-05,
+  "task_learning_rate": 0.0001,
+  "max_tokens": 256,
+  "seed": 20261117,
+  "modality_dropout": 0.3,
+  "early_stopping_patience": 20,
+  "fvc_scale_ml": "training_persistence_rmse",
+  "copd_loss_scale": 0.6931471805599453,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "clinical_prior_mode": "fixed_baseline_residual",
+  "residual_regularization": 0.05,
+  "freeze_adapter": true,
+  "fusion": {
+    "freeze_original_tasks": true,
+    "query_hidden": 64,
+    "fusion_head_hidden": 16,
+    "query_enabled": true,
+    "skip_enabled": true
+  }
+}

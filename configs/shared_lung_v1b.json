@@ -1,0 +1,20 @@
+{
+  "train_jsonl": "data/processed/shared_lung_v1/train.jsonl",
+  "validation_jsonl": "data/processed/shared_lung_v1/validation.jsonl",
+  "model_dir": "models/pretrained/qwen3_1_7b",
+  "output_dir": "results/shared_lung_v1b/training",
+  "checkpoint_dir": "checkpoints/shared_lung_v1b",
+  "max_epochs": 200,
+  "per_device_batch_size": 4,
+  "learning_rate": 0.0001,
+  "max_tokens": 256,
+  "seed": 20261116,
+  "modality_dropout": 0.3,
+  "early_stopping_patience": 30,
+  "task_learning_rate": 0.0005,
+  "fvc_scale_ml": "training_persistence_rmse",
+  "copd_loss_scale": 0.6931471805599453,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05
+}
